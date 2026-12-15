@@ -45,6 +45,9 @@
     scroll-behavior:smooth;
     scroll-padding-top:104px;
     -webkit-text-size-adjust:100%;
+    text-size-adjust:100%;
+    /* the fixed backdrop must never widen the page */
+    overflow-x:hidden;
   }
 
   body{
@@ -93,8 +96,10 @@
   }
 
   .wrap{
-    width:min(1120px,100% - 2.5rem);
+    width:min(1120px, calc(100% - 2.5rem));
+    max-width:1120px;
     margin-inline:auto;
+    min-width:0;
   }
 
   /* ---------- backdrop ---------- */
@@ -103,6 +108,8 @@
     inset:0;
     z-index:-1;
     overflow:hidden;
+    overflow-x:hidden;
+    contain:layout paint;
     background:
       radial-gradient(900px 620px at 12% -12%, rgba(91,60,229,.55), transparent 62%),
       radial-gradient(800px 600px at 92% 8%, rgba(0,190,255,.22), transparent 60%),
@@ -110,6 +117,7 @@
       var(--bg);
   }
 
+  /* blobs live inside the clipped backdrop layer */
   .blob{
     position:absolute;
     border-radius:50%;
@@ -117,6 +125,8 @@
     will-change:transform;
     opacity:.55;
     pointer-events:none;
+    max-width:120vw;
+    max-height:120vh;
   }
   .blob-1{
     width:62vw;height:62vw;left:-18vw;top:-26vw;
@@ -332,8 +342,28 @@
       box-shadow:var(--shadow);
     }
     .links.open{display:flex}
-    .links a{padding:.7rem .9rem;border-radius:12px}
+    .links a{padding:.7rem .9rem;border-radius:12px;min-height:44px}
     .menu-btn{display:grid}
+  }
+
+  /* nav must never exceed the viewport: allow the brand to shrink */
+  @media (max-width:560px){
+    .nav-inner{
+      flex-wrap:nowrap;
+      gap:.5rem;
+      padding:.45rem .6rem .45rem .75rem;
+      border-radius:18px;
+    }
+    .brand{font-size:.92rem;min-width:0;overflow:hidden}
+    .brand > span:last-child{min-width:0}
+    .brand-sub{display:none}
+    .menu-btn{width:44px;height:44px;flex:none}
+  }
+
+  /* stats: 1 column on the narrowest phones so numbers stay legible */
+  @media (max-width:400px){
+    .stats{grid-template-columns:1fr;gap:.75rem}
+    .stat{padding:1.1rem 1rem}
   }
 
   /* ---------- sections ---------- */
@@ -408,9 +438,10 @@
   }
 
   .hero h1{
-    font-size:clamp(2.1rem,4.6vw,3.4rem);
+    font-size:clamp(2rem, 11vw, 3.4rem);
     font-weight:600;
     margin:.2rem 0 .4rem;
+    overflow-wrap:break-word;
   }
   .grad{
     background:linear-gradient(100deg,#b6a6ff 5%,#7fe3ff 48%,#ff9ecb 95%);
@@ -432,8 +463,8 @@
     color:var(--muted);
     font-size:.88rem;
   }
-  .meta li{display:inline-flex;align-items:center;gap:.45rem}
-  .meta .ms{font-size:18px;color:#a99bff}
+  .meta li{display:inline-flex;align-items:center;gap:.45rem;min-width:0}
+  .meta .ms{font-size:18px;color:#a99bff;flex:none}
 
   .actions{
     display:flex;
@@ -442,34 +473,13 @@
     margin-top:.4rem;
   }
 
-  /* prominent "this is live" pill in the hero */
-  .live-pill{
-    display:inline-flex;
-    align-items:center;
-    gap:.55rem;
-    align-self:flex-start;
-    font-size:.78rem;
-    font-weight:500;
-    color:#d9ddf7;
-    padding:.45rem .9rem;
-    border-radius:999px;
-    text-decoration:none;
-    background:rgba(63,214,200,.14);
-    border:1px solid rgba(63,214,200,.4);
-    transition:background-color .25s ease,border-color .25s ease,transform .25s ease;
-  }
-  .live-pill:hover{
-    background:rgba(63,214,200,.24);
-    border-color:rgba(63,214,200,.65);
-    transform:translateY(-1px);
-  }
-  .live-pill .ms{font-size:16px;color:#8ce0d6}
-
   .btn{
     display:inline-flex;
     align-items:center;
+    justify-content:center;
     gap:.5rem;
-    padding:.82rem 1.25rem;
+    min-height:48px;
+    padding:.85rem 1.3rem;
     border-radius:14px;
     font-size:.94rem;
     font-weight:600;
@@ -477,6 +487,10 @@
     border:1px solid transparent;
     cursor:pointer;
     transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s ease,background-color .25s ease,border-color .25s ease;
+  }
+  @media (max-width:400px){
+    .actions{flex-direction:column}
+    .actions .btn{width:100%}
   }
   .btn .ms{font-size:19px}
   .btn-primary{
@@ -505,10 +519,11 @@
     position:relative;
     display:grid;
     place-items:center;
-    width:128px;height:128px;
+    width:clamp(96px, 32vw, 128px);
+    aspect-ratio:1;
     border-radius:50%;
     font-family:"Space Grotesk",Inter,sans-serif;
-    font-size:2.5rem;
+    font-size:clamp(1.9rem, 9vw, 2.5rem);
     font-weight:700;
     color:#080b16;
     background:linear-gradient(145deg,#c3b6ff,#7ce6dc);
@@ -700,7 +715,9 @@
   .job-head h3{font-size:1.16rem;font-weight:600;margin:0}
   .company{color:#b9a9ff;font-size:.96rem;margin:0}
   .dates{
-    margin-left:auto;
+    display:inline-flex;
+    align-items:center;
+    margin-left:0;
     font-size:.78rem;
     font-weight:500;
     color:#cfd5ee;
@@ -709,6 +726,11 @@
     background:rgba(255,255,255,.07);
     border:1px solid var(--stroke);
     white-space:nowrap;
+  }
+  @media (max-width:560px){
+    .job-head{gap:.4rem .6rem}
+    .dates{margin-left:0}
+    .job-card{padding:1.35rem 1.15rem}
   }
   .job ul{
     display:grid;
@@ -891,11 +913,6 @@
 
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" id="progress" aria-hidden="true"></div>
-<div class="deploy-bar" role="note">
-  <span class="ms" aria-hidden="true">cloud</span>
-  <span>Live on GitHub Pages</span>
-  <a href="https://ramrathna-git.github.io/" target="_blank" rel="noopener noreferrer">ramrathna-git.github.io</a>
-</div>
 <div class="spotlight" id="spotlight" aria-hidden="true"></div>
 
 <div class="bg" aria-hidden="true">
@@ -958,11 +975,6 @@
             <a class="btn btn-ghost" href="#experience">
               View experience
               <span class="ms" aria-hidden="true">timeline</span>
-            </a>
-            <a class="live-pill" href="https://ramrathna-git.github.io/" target="_blank" rel="noopener noreferrer">
-              <span class="ms" aria-hidden="true">cloud</span>
-              Live: ramrathna-git.github.io
-              <span class="ms" aria-hidden="true">open_in_new</span>
             </a>
           </div>
         </div>
