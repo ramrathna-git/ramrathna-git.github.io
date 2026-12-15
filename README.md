@@ -12,6 +12,7 @@ A single-page, responsive site that presents the profile as a polished, modern e
 - Animated KPI counters (years in IT, SAP FICO years, customer awards, FI/CO areas)
 - About, skills, work timeline (Tata Consultancy Services and Vee Technologies), interests and contact sections
 - Interactions: cursor spotlight, 3D card tilt, scroll reveals, scroll progress bar, mobile menu
+- Responsive down to 320px: backdrop layer is clipped so it cannot widen the page, nav collapses to a 44px touch-target menu, stats go single-column below 400px
 - Reduced-motion support, no-JS fallback, and mobile-first layout down to ~360px
 
 ## Pages
