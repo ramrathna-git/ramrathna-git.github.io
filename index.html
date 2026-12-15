@@ -195,10 +195,45 @@
     box-shadow:0 0 14px rgba(139,124,255,.7);
   }
 
+  /* deployment notice bar, pinned under the nav */
+  .deploy-bar{
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    z-index:119;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:.5rem;
+    padding:.4rem 1rem;
+    font-size:.76rem;
+    color:#cfd5ee;
+    background:rgba(139,124,255,.16);
+    border-bottom:1px solid rgba(139,124,255,.28);
+    -webkit-backdrop-filter:blur(10px);
+    backdrop-filter:blur(10px);
+  }
+  .deploy-bar .ms{
+    font-size:15px;
+    color:#c3b5ff;
+  }
+  .deploy-bar a{
+    color:#fff;
+    font-weight:600;
+    text-decoration:none;
+    border-bottom:1px solid rgba(255,255,255,.35);
+  }
+  .deploy-bar a:hover{border-bottom-color:#fff}
+  @media (max-width:480px){
+    .deploy-bar{font-size:.7rem;gap:.4rem;padding:.35rem .7rem}
+  }
+
   /* ---------- nav ---------- */
   .nav{
     position:fixed;
-    top:0;left:0;right:0;
+    top:42px;              /* sit below the deploy bar */
+    left:0;right:0;
     z-index:60;
     padding:1rem 0;
   }
@@ -330,7 +365,7 @@
   }
 
   /* ---------- hero ---------- */
-  .hero{padding:clamp(7rem,12vw,9.5rem) 0 clamp(2rem,5vw,4rem)}
+  .hero{padding:clamp(9rem,14vw,11rem) 0 clamp(2rem,5vw,4rem)}
   .hero-grid{
     display:grid;
     grid-template-columns:1.55fr .75fr;
@@ -406,6 +441,29 @@
     gap:.75rem;
     margin-top:.4rem;
   }
+
+  /* prominent "this is live" pill in the hero */
+  .live-pill{
+    display:inline-flex;
+    align-items:center;
+    gap:.55rem;
+    align-self:flex-start;
+    font-size:.78rem;
+    font-weight:500;
+    color:#d9ddf7;
+    padding:.45rem .9rem;
+    border-radius:999px;
+    text-decoration:none;
+    background:rgba(63,214,200,.14);
+    border:1px solid rgba(63,214,200,.4);
+    transition:background-color .25s ease,border-color .25s ease,transform .25s ease;
+  }
+  .live-pill:hover{
+    background:rgba(63,214,200,.24);
+    border-color:rgba(63,214,200,.65);
+    transform:translateY(-1px);
+  }
+  .live-pill .ms{font-size:16px;color:#8ce0d6}
 
   .btn{
     display:inline-flex;
@@ -833,6 +891,11 @@
 
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" id="progress" aria-hidden="true"></div>
+<div class="deploy-bar" role="note">
+  <span class="ms" aria-hidden="true">cloud</span>
+  <span>Live on GitHub Pages</span>
+  <a href="https://ramrathna-git.github.io/" target="_blank" rel="noopener noreferrer">ramrathna-git.github.io</a>
+</div>
 <div class="spotlight" id="spotlight" aria-hidden="true"></div>
 
 <div class="bg" aria-hidden="true">
@@ -895,6 +958,11 @@
             <a class="btn btn-ghost" href="#experience">
               View experience
               <span class="ms" aria-hidden="true">timeline</span>
+            </a>
+            <a class="live-pill" href="https://ramrathna-git.github.io/" target="_blank" rel="noopener noreferrer">
+              <span class="ms" aria-hidden="true">cloud</span>
+              Live: ramrathna-git.github.io
+              <span class="ms" aria-hidden="true">open_in_new</span>
             </a>
           </div>
         </div>
